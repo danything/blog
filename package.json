@@ -35,7 +35,7 @@
     "hast-util-to-html": "^9.0.7",
     "oxlint": "^1.95.0",
     "pagefind": "^1.6.0",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "takumi-js": "^2.22.1",
     "typescript": "^6.0.3",
     "unist-util-visit": "^5.2.0",
