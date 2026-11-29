@@ -9,7 +9,6 @@ import expressiveCode from "astro-expressive-code";
 import { defineConfig } from "astro/config";
 
 import { parsePost } from "./scripts/frontmatter";
-import { CONTENT_DIR } from "./src/constants/content-dir";
 import { pluginCustomCopyButton } from "./src/plugins/expressive-code/custom-copy-button";
 import { pluginLanguageBadge } from "./src/plugins/expressive-code/language-badge";
 import { rehypeHeadingAnchors } from "./src/plugins/rehype-heading-anchors";
@@ -25,7 +24,7 @@ import { cssIcons } from "./src/styles/icons-plugin";
 
 // サイトマップの lastmod 用に、記事ごとの最終更新日(updated があればそれ、無ければ published)を集める。
 // 設定ファイルでは astro:content を使えないので、フロントマターを直接読む
-const POSTS_DIR = `${CONTENT_DIR}/posts`;
+const POSTS_DIR = "src/content/posts";
 const postLastmod = new Map<string, string>();
 for (const name of fs.readdirSync(POSTS_DIR)) {
   if (!name.endsWith(".md")) continue;

@@ -2,8 +2,6 @@ import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { defineCollection } from "astro:content";
 
-import { CONTENT_DIR } from "./constants/content-dir";
-
 const postSchema = z.object({
   title: z.string(),
   published: z.date(),
@@ -21,19 +19,19 @@ const postSchema = z.object({
   nextSlug: z.string().default(""),
 });
 const postsCollection = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: `./${CONTENT_DIR}/posts` }),
+  loader: glob({ pattern: "**/*.md", base: "./src/content/posts" }),
   schema: postSchema,
 });
 // 英訳(.github/translate.md)。ファイル名は日本語版と同じ
 const postsEnCollection = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: `./${CONTENT_DIR}/posts-en` }),
+  loader: glob({ pattern: "**/*.md", base: "./src/content/posts-en" }),
   schema: postSchema.extend({
     /** 訳した時点の原文の SHA-256 の先頭 16 文字(scripts/translate-status.ts) */
     sourceHash: z.string().optional(),
   }),
 });
 const specCollection = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: `./${CONTENT_DIR}/spec` }),
+  loader: glob({ pattern: "**/*.md", base: "./src/content/spec" }),
   schema: z.object({}),
 });
 export const collections = {

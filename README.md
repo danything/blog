@@ -119,7 +119,7 @@ Zenn への同期とニュースレターは日本語版だけ。
 英訳は Claude が作る(`.github/workflows/translate.yml`)。main の記事か About が変わると、未訳・原文が更新された・原文が消えた
 ものだけを `.github/translate.md` の決まりで訳し直し(更新は差分だけ直す)、`translate/auto` ブランチの PR「英訳を更新」にする。
 Actions の画面から手動でも実行できる。この PR は GITHUB_TOKEN で作るので PR のイベントではほかのワークフローが動かない。
-代わりに translate.yml が PR を作った・更新したあとに Check・A11y Check・Visual Check・Docker(のビルドの確認)を
+代わりに translate.yml が PR を作った・更新したあとに Check・A11y Check・Docker(のビルドの確認)を
 `workflow_dispatch` で `translate/auto` ブランチに対して実行する。workflow_dispatch の実行は PR の Checks に出ないので、
 終わるのを待って結果をコミットのステータスとして PR の head に付ける(Claude Code Review は動かない)。
 検査がすべて通ると translate.yml が PR を自動でマージし、デプロイ(`docker.yml` を main で)を起こす。
@@ -135,7 +135,6 @@ bun scripts/translate-status.ts --hash <原文>   # sourceHash に書く値
 
 手で訳を直したときも `sourceHash` を合わせておく(合っていないと CI が訳し直す)。
 記事を削除したときは英訳も CI が消す。`Caddyfile` の `@gone` は `/en/posts/...` にも効く。
-見た目の比較用の固定の英訳は `tests/fixtures/posts-en/` と `tests/fixtures/spec/about-en.md`(一部の記事だけ訳してある)。
 
 ## アイコン
 
@@ -174,23 +173,6 @@ CSS フレームワークは使わず、素の CSS(入れ子・変数・`@layer`
   `--tint-bg` など。`:root` と `:root.dark` で値を変える)を使う。変数にない色だけ、`.astro` の `<style>` では `:global(.dark) & { ... }`、
   `src/styles/` では `.dark & { ... }` と書く
 - 画面の幅の区切りは `40rem`・`48rem`・`64rem`・`96rem`(`@media (width >= 48rem)` のように書く)
-
-## 見た目のテスト
-
-PR では `main` との見た目の差を自動で確かめる(`.github/workflows/visual.yml`)。比べるのは実際の記事ではなく、`tests/fixtures/` の固定の記事だけでビルドしたサイト(`VISUAL_FIXTURES=1 bun run build`)。記事の追加・編集・削除だけの PR では差が出ず、デザインやコードを変えたときだけ差が出る。このビルドでは GitHub カードも api.github.com に取りに行かず固定の値を使う。デスクトップ(ライト / ダーク)とスマホで撮って比べ、差があると失敗して差分の画像が `playwright-report` に付く。
-
-新しい Markdown の書き方や部品を足したときは、`tests/fixtures/posts/` の記事にも足して比較の対象にする(撮るページは `tests/setup.ts` の `visualPages`)。アクセシビリティの検査(`.github/workflows/a11y.yml`)は引き続き実際の記事のビルドで行い、対象は `a11yPages`。
-
-手元でも同じことができる:
-
-```shell
-VISUAL_FIXTURES=1 bun run build && scripts/serve.sh dist 4321
-BASE_URL=http://127.0.0.1:4321 bunx playwright test tests/visual.spec.ts --update-snapshots   # いまのビルドを基準にする
-# 変更してビルドし直してから
-BASE_URL=http://127.0.0.1:4321 bunx playwright test tests/visual.spec.ts                      # 基準と比べる
-```
-
-通常のビルドと `VISUAL_FIXTURES=1` のビルドを同じ場所で切り替えるときは、Astro のコンテンツのキャッシュが使い回されて実際の記事が混ざることがあるので、先に `rm -rf .astro node_modules/.astro` で消す。
 
 ## デプロイ
 

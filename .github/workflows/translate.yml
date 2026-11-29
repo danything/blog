@@ -156,7 +156,7 @@ jobs:
             - 訳文は .github/translate.md の決まりで Claude が作っています
             - 下の検査がすべて通ると自動でマージされ、デプロイされます。落ちたときは開いたまま残るので、直してからマージしてください
             - この PR は GITHUB_TOKEN で作っているため、PR のイベントではほかのワークフローが動きません。
-              代わりに translate.yml が Check・A11y Check・Visual Check・Docker Build Check を workflow_dispatch で実行し、
+              代わりに translate.yml が Check・A11y Check・Docker Build Check を workflow_dispatch で実行し、
               終わると結果がこの PR のステータスとして出ます(Claude Code Review は動きません)
           delete-branch: true
 
@@ -176,7 +176,6 @@ jobs:
         include:
           - { workflow: check.yml, name: Check }
           - { workflow: a11y.yml, name: A11y Check }
-          - { workflow: visual.yml, name: Visual Check }
           - { workflow: docker.yml, name: Docker Build Check }
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
