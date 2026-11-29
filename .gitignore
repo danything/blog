@@ -38,5 +38,3 @@ articles/
 # playwright
 test-results/
 playwright-report/
-.visual-snapshots/
-.base/
