@@ -1,13 +1,13 @@
 ---
 title: "Consolidating My Small-to-Medium Web Apps on SvelteKit + Bun + SQLite"
 published: 2026-09-04
-updated: 2026-11-27
+updated: 2026-11-30
 description: "Ever since I rewrote an app built with Django + Nuxt as a single SvelteKit app, everything I build on my own uses the same stack. Drawing on the actual repositories, I go over why I stopped splitting out the backend, why I picked Svelte over React, why I decided SQLite was enough, and the pitfalls I hit with Bun."
 image: ""
 tags: ["Svelte", "SvelteKit", "Bun", "SQLite", "Side Projects"]
 category: "Web Development"
 draft: false
-sourceHash: "85c27b90f2e0777c"
+sourceHash: "b11de90d418b04ef"
 ---
 
 It's been a while since I wrote about something web-related.  
@@ -20,7 +20,7 @@ Here's what I currently have running.
 |                                                    | What it does                                                                                      | Public                                       |
 | -------------------------------------------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------------- |
 | [worklog](https://w.doany.io/)                     | Builds timesheets from Slack and GitHub logs                                                      | Service only                                 |
-| [𝕏ool](https://x.doany.io/)                        | Automatically posts a "report card" of your day on 𝕏                                              | [Source](https://github.com/DAnything/xool)  |
+| 𝕏ool                                               | Automatically posts a "report card" of your day on 𝕏                                              | Shut down (November 2026)                    |
 | mogiri (now [noren](https://github.com/5ym/noren)) | QR-based admission, pre-ordering and self-checkout                                                | [Source](https://github.com/5ym/noren)       |
 | denpa                                              | TV program guide, scheduling, recording, and streaming                                            | [Source](https://github.com/DAnything/denpa) |
 | [tamasagashi](https://ts.doany.io/)                | Browser for a vehicle master database (model code → common name and specs) built from public data | Service only                                 |
