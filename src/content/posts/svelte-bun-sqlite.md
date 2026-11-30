@@ -2,7 +2,7 @@
 title: "小〜中規模のWebアプリをSvelteKit + Bun + SQLiteに寄せてみた"
 zennEmoji: "⚡"
 published: 2026-09-04
-updated: 2026-11-27
+updated: 2026-11-30
 description: "Django + Nuxtで作っていたアプリをSvelteKit一本に書き直してから、個人で作るものは全部同じ構成にしています。バックエンドを分けるのをやめた理由やReactではなくSvelteにした理由、SQLiteで足りると判断した根拠、Bunで踏んだ穴などを実際のリポジトリを引きながら書いていきます。"
 image: ""
 tags: ["Svelte", "SvelteKit", "Bun", "SQLite", "個人開発"]
@@ -20,7 +20,7 @@ draft: false
 |                                                   | 何をするもの                                                | 公開                                         |
 | ------------------------------------------------- | ----------------------------------------------------------- | -------------------------------------------- |
 | [worklog](https://w.doany.io/)                    | SlackやGitHubのログから稼働表を作るやつ                     | サービスのみ                                 |
-| [𝕏ool](https://x.doany.io/)                       | 𝕏の1日分の成績を通信簿として自動ポストするやつ              | [ソース](https://github.com/DAnything/xool)  |
+| 𝕏ool                                              | 𝕏の1日分の成績を通信簿として自動ポストするやつ              | 終了(2026年11月)                             |
 | mogiri (現 [noren](https://github.com/5ym/noren)) | QRを使った入場受付と、事前購入・セルフレジ                  | [ソース](https://github.com/5ym/noren)       |
 | denpa                                             | テレビの番組表、予約、録画、配信                            | [ソース](https://github.com/DAnything/denpa) |
 | [tamasagashi](https://ts.doany.io/)               | 公的データから作った車両マスター(型式 → 通称名・諸元)の閲覧 | サービスのみ                                 |
