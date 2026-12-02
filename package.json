@@ -39,6 +39,6 @@
     "takumi-js": "^2.22.1",
     "typescript": "^6.0.3",
     "unist-util-visit": "^5.2.0",
-    "vite": "^8.4.0"
+    "vite": "^8.4.1"
   }
 }
