@@ -54,6 +54,13 @@ spec:
               sleep:
                 seconds: 5
           # ルートは読み取り専用。Caddy が書く XDG_DATA_HOME (instance.uuid やロック) だけ書けるようにする
+          # Static Caddy server; reserve a small baseline and cap unexpected growth.
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
           volumeMounts:
             - name: caddy-data
               mountPath: /data
