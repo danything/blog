@@ -28,7 +28,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: blog
-          image: ghcr.io/danything/blog:dad7ec7eb37de66f2790ebd23ef4d044b6ba46ab
+          image: ghcr.io/danything/blog:0950ca5988ecb27367478a21d87a868f36862b1c
           ports:
             - name: http
               containerPort: 8080
