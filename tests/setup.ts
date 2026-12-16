@@ -12,14 +12,13 @@ export const a11yPages: string[] = [
   "/en/archive/",
   "/en/about/",
   "/en/404/",
-  "/posts/slack-search-read/",
   "/posts/rdsecsdump/",
   "/posts/svelte-bun-sqlite/",
   "/posts/truck/",
   "/posts/renewal/",
   "/posts/oss-transfer/",
   // 英語版の記事
-  "/en/posts/slack-search-read/",
+  "/en/posts/svelte-bun-sqlite/",
   "/en/posts/truck/",
 ];
 

@@ -68,7 +68,7 @@
 	# --- 削除した記事 ---
 	# 意図的に消したので 404 ではなく 410 Gone を返し、検索エンジンにも
 	# 恒久的な削除として伝える。本文は下の handle_errors が返す 404 ページ (英語版 /en/posts/... は英語の 404)
-	@gone path_regexp gone ^/(?:en/)?posts/(wpdevenv|hhvmlaravel|wpgit|ec-ajax|paypalmeetup|doodcron|zabbixifttt|mstdn|bbdhdeploy|dockerzabbix|kadouhyou|worklog-from-logs|ubuntulxdnet|op25b)/?$
+	@gone path_regexp gone ^/(?:en/)?posts/(wpdevenv|hhvmlaravel|wpgit|ec-ajax|paypalmeetup|doodcron|zabbixifttt|mstdn|bbdhdeploy|dockerzabbix|kadouhyou|worklog-from-logs|slack-search-read|ubuntulxdnet|op25b)/?$
 	error @gone 410
 
 	# ビルドで dist/ に書き出した .br (scripts/precompress.ts) をそのまま返す。

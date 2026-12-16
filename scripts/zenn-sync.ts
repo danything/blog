@@ -137,6 +137,42 @@ for (const name of fs.readdirSync(POSTS_DIR).sort()) {
   else draft++;
 }
 
+// ブログから消した記事。Zenn は articles/ のファイルを消しても非公開にならないので、
+// 中身を空にして published: false で残し、下書きに戻す。
+// Zenn の管理画面で記事を削除したら、ここから外してよい。
+// published_at は Zenn 側で変えられないので元の値をそのまま渡す
+const RETIRED: Record<
+  string,
+  { title: string; emoji: string; publishedAt: string }
+> = {
+  "slack-search-read": {
+    title: "Slackで「自分の全投稿を取得するアプリ」は配布できない",
+    emoji: "🚫",
+    publishedAt: "2026-07-31",
+  },
+};
+
+for (const [zennSlug, { title, emoji, publishedAt }] of Object.entries(
+  RETIRED,
+)) {
+  const front = [
+    "---",
+    `title: ${JSON.stringify(title)}`,
+    `emoji: ${JSON.stringify(emoji)}`,
+    "type: tech",
+    "topics: []",
+    "published: false",
+    `published_at: ${publishedAt}`,
+    "---",
+  ];
+  fs.writeFileSync(
+    path.join(OUT_DIR, `${zennSlug}.md`),
+    `${front.join("\n")}\n\nこの記事は削除しました。\n`,
+  );
+  generated.add(`${zennSlug}.md`);
+  draft++;
+}
+
 // 元記事が消えた分の掃除
 for (const name of fs.readdirSync(OUT_DIR)) {
   if (name.endsWith(".md") && !generated.has(name)) {
