@@ -19,13 +19,12 @@ Here's what I currently have running.
 
 |                                                    | What it does                                                                                      | Public                                       |
 | -------------------------------------------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| [worklog](https://w.doany.io/)                     | Builds timesheets from Slack and GitHub logs                                                      | Service only                                 |
 | 𝕏ool                                               | Automatically posts a "report card" of your day on 𝕏                                              | Shut down (November 2026)                    |
 | mogiri (now [noren](https://github.com/5ym/noren)) | QR-based admission, pre-ordering and self-checkout                                                | [Source](https://github.com/5ym/noren)       |
 | denpa                                              | TV program guide, scheduling, recording, and streaming                                            | [Source](https://github.com/DAnything/denpa) |
 | [tamasagashi](https://ts.doany.io/)                | Browser for a vehicle master database (model code → common name and specs) built from public data | Service only                                 |
 
-All five have nearly identical package.json files: SvelteKit 2 + Svelte 5, adapter-node, Blades (the successor to Pico CSS), bun:sqlite, TypeScript 7, and they all start with `bun build/index.js`.  
+All four have nearly identical package.json files: SvelteKit 2 + Svelte 5, adapter-node, Blades (the successor to Pico CSS), bun:sqlite, TypeScript 7, and they all start with `bun build/index.js`.  
 I didn't set out to standardize them. Honestly, I rewrote one, it was pleasant, and everything after that just followed suit.
 
 ## How the rewrite came about
@@ -147,8 +146,7 @@ UI and API in SvelteKit; things close to the hardware, things that need to be re
 
 To be honest, Claude wrote most of the mogiri rewrite. The task was to read the Django + Nuxt code and rebuild the same screen flows in SvelteKit. What the human did was make the decisions described above, and poke at and fix what came out.
 
-The choice of one language, one process, and readable generated code pays off precisely because of that premise. Having tons of code I can't read generated for me wouldn't help, so choosing Svelte, with less code to write and a straightforward structure, was also a decision to widen the range of what I can hand off to AI.  
-I wrote about how this feels in practice in the second half of [my Slack post](/en/posts/slack-search-read/).
+The choice of one language, one process, and readable generated code pays off precisely because of that premise. Having tons of code I can't read generated for me wouldn't help, so choosing Svelte, with less code to write and a straightforward structure, was also a decision to widen the range of what I can hand off to AI.
 
 ## Summary
 
@@ -158,4 +156,4 @@ I wrote about how this feels in practice in the second half of [my Slack post](/
 - I picked Bun for how much it bundles. In exchange, the escape route to Node is closed
 - Carve out heavy computation and anything that needs a queue into .NET
 
-I built five and they all settled into the same shape, so the next time I build something I'll probably start with this setup too. If you're struggling with this stack, or think something here should be done differently, I'd appreciate a comment.
+I built four and they all settled into the same shape, so the next time I build something I'll probably start with this setup too. If you're struggling with this stack, or think something here should be done differently, I'd appreciate a comment.
