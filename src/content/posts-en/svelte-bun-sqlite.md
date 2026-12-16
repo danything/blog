@@ -7,7 +7,7 @@ image: ""
 tags: ["Svelte", "SvelteKit", "Bun", "SQLite", "Side Projects"]
 category: "Web Development"
 draft: false
-sourceHash: "b11de90d418b04ef"
+sourceHash: "2c66e64482a78ea4"
 ---
 
 It's been a while since I wrote about something web-related.  
