@@ -68,6 +68,7 @@ export const navBarConfig: NavBarConfig = {
 
 export const profileConfig: ProfileConfig = {
   avatar: "/static/images/avatar.webp", // public 配下の絶対パス
+  ogImage: "/static/images/avatar.jpg",
   links: [
     {
       name: "Doa",

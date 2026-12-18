@@ -33,7 +33,7 @@ const person = {
 	"@type": "Person",
 	name: text.profileName,
 	url: Astro.site,
-	image: new URL(profileConfig.avatar, Astro.site).href,
+	image: new URL(profileConfig.ogImage, Astro.site).href,
 	sameAs: profileConfig.links.map((link) => link.url),
 };
 const jsonLd =
