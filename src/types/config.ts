@@ -42,6 +42,7 @@ export type NavBarConfig = {
 
 export type ProfileConfig = {
   avatar: string;
+  ogImage: string; // SNS のカード用 (WebP を表示しない SNS があるので JPEG)
   links: {
     name: string;
     url: string;
