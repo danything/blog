@@ -23,7 +23,7 @@ spec:
   source:
     repoURL: ghcr.io/danything/charts
     chart: yosegaki
-    targetRevision: 0.1.131
+    targetRevision: 0.1.132
     helm:
       releaseName: yosegaki
       valuesObject:
