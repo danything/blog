@@ -27,8 +27,8 @@ bun run preview
 検索(Pagefind)の索引はビルドで作られるので、`bun run dev` では検索できない(検索欄にその旨が出る)。検索を試すときは `bun run build` のあと `bun run preview` で開く。
 
 ```shell
-bun run lint       # oxlint・整形の確かめ (bun fmt --check)・型チェック(astro check は .astro と scripts/・src/ などの .ts を調べる)
-bun run format     # oxlint で直せるものを直し、bun fmt で整形する
+bun run lint       # bun lint (.oxlintrc.json を読む)・整形の確かめ (bun fmt --check)・型チェック (bun check。.astro は @astrojs/ts-content-mapper で読む)
+bun run format     # bun lint --fix で直せるものを直し、bun fmt で整形する
 ```
 
 ## 記事の追加
