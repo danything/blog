@@ -1,8 +1,8 @@
 import rss from "@astrojs/rss";
-import type { Lang } from "@i18n/translation";
-import { getSortedPosts } from "@utils/content-utils";
-import { toFeedHtml } from "@utils/feed-html";
-import { getPostUrlBySlug } from "@utils/url-utils";
+import type { Lang } from "@/i18n/translation";
+import { getSortedPosts } from "@/utils/content-utils";
+import { toFeedHtml } from "@/utils/feed-html";
+import { getPostUrlBySlug } from "@/utils/url-utils";
 import type { APIContext } from "astro";
 
 import { siteConfig, siteText } from "@/config";

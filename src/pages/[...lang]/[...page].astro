@@ -1,11 +1,11 @@
 ---
-import Pagination from "@components/control/Pagination.astro";
-import PostPage from "@components/PostPage.astro";
-import { PAGE_SIZE } from "@constants/constants";
-import { type Lang, langPaths } from "@i18n/translation";
-import MainGridLayout from "@layouts/MainGridLayout.astro";
-import { getSortedPosts, type PostEntry } from "@utils/content-utils";
-import { localeUrl } from "@utils/url-utils";
+import Pagination from "@/components/control/Pagination.astro";
+import PostPage from "@/components/PostPage.astro";
+import { PAGE_SIZE } from "@/constants/constants";
+import { type Lang, langPaths } from "@/i18n/translation";
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import { getSortedPosts, type PostEntry } from "@/utils/content-utils";
+import { localeUrl } from "@/utils/url-utils";
 import type { GetStaticPaths, Page } from "astro";
 import { profileConfig, siteConfig, siteText } from "@/config";
 

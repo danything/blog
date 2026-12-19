@@ -1,8 +1,8 @@
 ---
-import Icon from "@components/misc/Icon.astro";
-import { DEFAULT_HUE } from "@constants/constants";
-import I18nKey from "@i18n/i18nKey";
-import { i18n, type Lang } from "@i18n/translation";
+import Icon from "@/components/misc/Icon.astro";
+import { DEFAULT_HUE } from "@/constants/constants";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n, type Lang } from "@/i18n/translation";
 
 interface Props {
 	lang: Lang;
@@ -158,9 +158,9 @@ const hue = DEFAULT_HUE;
 </style>
 
 <script>
-import { onActivatedFromPrerender } from "@utils/prerender";
-import { DEFAULT_HUE } from "@constants/constants";
-import { getHue, setHue } from "@utils/setting-utils";
+import { onActivatedFromPrerender } from "@/utils/prerender";
+import { DEFAULT_HUE } from "@/constants/constants";
+import { getHue, setHue } from "@/utils/setting-utils";
 
 function setup(panel: HTMLElement) {
 	const slider = panel.querySelector<HTMLInputElement>("#colorSlider");

@@ -6,7 +6,7 @@ import {
   DEFAULT_HUE,
   DEFAULT_THEME,
   LIGHT_MODE,
-} from "@constants/constants.ts";
+} from "@/constants/constants.ts";
 
 import type { LIGHT_DARK_MODE } from "@/types/config";
 

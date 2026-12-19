@@ -1,13 +1,13 @@
 ---
-import Icon from "@components/misc/Icon.astro";
+import Icon from "@/components/misc/Icon.astro";
 import {
 	AUTO_MODE,
 	DARK_MODE,
 	DEFAULT_THEME,
 	LIGHT_MODE,
-} from "@constants/constants.ts";
-import I18nKey from "@i18n/i18nKey";
-import { i18n, type Lang } from "@i18n/translation";
+} from "@/constants/constants.ts";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n, type Lang } from "@/i18n/translation";
 
 interface Props {
 	lang: Lang;
@@ -120,12 +120,12 @@ const modes = [
 </style>
 
 <script>
-import { AUTO_MODE, DARK_MODE, LIGHT_MODE } from "@constants/constants.ts";
+import { AUTO_MODE, DARK_MODE, LIGHT_MODE } from "@/constants/constants.ts";
 import {
 	applyThemeToDocument,
 	getStoredTheme,
 	setTheme,
-} from "@utils/setting-utils.ts";
+} from "@/utils/setting-utils.ts";
 import type { LIGHT_DARK_MODE } from "@/types/config.ts";
 import { onActivatedFromPrerender } from "@/utils/prerender";
 
