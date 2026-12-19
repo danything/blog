@@ -1,25 +1,25 @@
 ---
 import { render } from "astro:content";
-import Comments from "@components/Comments.astro";
-import Icon from "@components/misc/Icon.astro";
-import ImageWrapper from "@components/misc/ImageWrapper.astro";
-import License from "@components/misc/License.astro";
-import Markdown from "@components/misc/Markdown.astro";
-import Share from "@components/misc/Share.astro";
-import PostMetadata from "@components/PostMeta.astro";
-import Kofi from "@components/widget/Kofi.astro";
-import I18nKey from "@i18n/i18nKey";
-import { i18n, type Lang, langPaths } from "@i18n/translation";
-import MainGridLayout from "@layouts/MainGridLayout.astro";
+import Comments from "@/components/Comments.astro";
+import Icon from "@/components/misc/Icon.astro";
+import ImageWrapper from "@/components/misc/ImageWrapper.astro";
+import License from "@/components/misc/License.astro";
+import Markdown from "@/components/misc/Markdown.astro";
+import Share from "@/components/misc/Share.astro";
+import PostMetadata from "@/components/PostMeta.astro";
+import Kofi from "@/components/widget/Kofi.astro";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n, type Lang, langPaths } from "@/i18n/translation";
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import {
 	getSortedPosts,
 	type PostEntry,
 	postImageBase,
 	readingStats,
-} from "@utils/content-utils";
-import { formatDateToYYYYMMDD } from "@utils/date-utils";
-import { SIZES } from "@utils/responsive-images";
-import { getPostUrlBySlug } from "@utils/url-utils";
+} from "@/utils/content-utils";
+import { formatDateToYYYYMMDD } from "@/utils/date-utils";
+import { SIZES } from "@/utils/responsive-images";
+import { getPostUrlBySlug } from "@/utils/url-utils";
 import { siteText } from "@/config";
 
 // 記事のページ(/posts/<記事>/ と、英訳の /en/posts/<記事>/)

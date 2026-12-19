@@ -3,25 +3,16 @@
   "contentMappers": [
     {
       "package": "@astrojs/ts-content-mapper",
-      "extensions": [".astro"]
+      "extensions": [
+        ".astro"
+      ]
     }
   ],
   "compilerOptions": {
-    "allowJs": false,
     "paths": {
-      "@components/*": ["./src/components/*"],
-      "@constants/*": ["./src/constants/*"],
-      "@utils/*": ["./src/utils/*"],
-      "@i18n/*": ["./src/i18n/*"],
-      "@layouts/*": ["./src/layouts/*"],
-      "@/*": ["./src/*"]
+      "@/*": [
+        "./src/*"
+      ]
     }
-  },
-  "include": [
-    "src/**/*",
-    "scripts/**/*",
-    "tests/**/*",
-    "astro.config.ts",
-    "playwright.config.ts"
-  ]
+  }
 }

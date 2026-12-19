@@ -1,5 +1,5 @@
-import { langPaths } from "@i18n/translation";
-import { feed } from "@utils/feed";
+import { langPaths } from "@/i18n/translation";
+import { feed } from "@/utils/feed";
 import type { APIContext } from "astro";
 
 // 記事の RSS(/rss.xml と /en/rss.xml)

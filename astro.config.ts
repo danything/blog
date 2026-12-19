@@ -42,7 +42,6 @@ const listLastmod = [...postLastmod.values()]
 // https://astro.build/config
 export default defineConfig({
   site: "https://b.doany.io/",
-  base: "/",
   trailingSlash: "always",
   // Astro 7 の既定("jsx")は要素の前後の改行を空白ごと消し、「Powered by Astro」が
   // 「Powered byAstro」になる。Astro 5 までと同じ、表示を変えない圧縮にする
@@ -158,18 +157,6 @@ export default defineConfig({
         filePath.endsWith(".js") ? false : undefined,
       // CSS の入れ子(nesting)などを、対応していないブラウザ向けに平らに直す(Tailwind 4 と同じ対応範囲)
       cssTarget: ["chrome111", "safari16.4", "firefox128"],
-      rollupOptions: {
-        onwarn(warning, warn) {
-          // temporarily suppress this warning
-          if (
-            warning.message.includes("is dynamically imported by") &&
-            warning.message.includes("but also statically imported by")
-          ) {
-            return;
-          }
-          warn(warning);
-        },
-      },
     },
   },
 });

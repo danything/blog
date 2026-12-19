@@ -1,5 +1,5 @@
-import { getSortedPosts } from "@utils/content-utils";
-import { renderOgImage } from "@utils/og-image";
+import { getSortedPosts } from "@/utils/content-utils";
+import { renderOgImage } from "@/utils/og-image";
 import type { APIRoute, GetStaticPaths } from "astro";
 
 // 記事ごとの OG 画像 /og/<記事>.png(英語版は /og/en/<記事>.png)をビルド時に作る

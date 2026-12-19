@@ -1,5 +1,5 @@
-import I18nKey from "@i18n/i18nKey";
-import { DEFAULT_LANG, i18n, type Lang } from "@i18n/translation";
+import I18nKey from "@/i18n/i18nKey";
+import { DEFAULT_LANG, i18n, type Lang } from "@/i18n/translation";
 
 function joinUrl(...parts: string[]): string {
   const joined = parts.join("/");
